@@ -69,8 +69,8 @@ def partial_structure(structure, keep):
         yield structure
     finally:
         for chain in detached:
-            if chain.id not in model:
-                model.add(chain)
+            if chain.id in model: continue
+            model.add(chain)
         # included to retain input chain ordering
         model.child_list[:] = original
 
